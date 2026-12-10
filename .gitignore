@@ -16,3 +16,7 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# file sementara Microsoft Word (muncul saat dokumen terbuka)
+~$*
+~WRL*.tmp
