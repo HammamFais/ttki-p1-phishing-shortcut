@@ -14,13 +14,13 @@ Kelompok 9, Tata Tulis Karya Ilmiah, Topik P1
 
 ## Abstrak
 
-Model deteksi URL phishing pada dataset PhiUSIIL umumnya melaporkan skor hampir sempurna. Audit kami menemukan bahwa seluruh 134.850 URL sah pada dataset ini mengikuti satu templat: skema https, host diawali `www.`, dan tanpa path. Pola yang hanya muncul pada 1,03% URL phishing ini sudah lebih dulu dilaporkan di sebuah repositori publik dengan satu model dan satu split, dan penelitian ini mengujinya secara terkendali. Kami membandingkan aturan templat tanpa pembelajaran mesin (R0) dengan empat set fitur: semua fitur bawaan (FL), fitur URL bawaan (FU), fitur host yang dihitung ulang tanpa templat (FH), dan FH ditambah tiga penanda templat (FHT). Setiap set diuji dengan Logistic Regression dan Random Forest pada *stratified random split* dan pada split berstrata yang memisahkan domain induk (eTLD+1), masing-masing dengan lima *seed*. Aturan R0 saja mencapai F1 99,49%. Tanpa templat, F1 turun 24,68–28,19 poin persentase (pp) dibandingkan FU (*paired t-test*, p < 0,0001). Menambahkan tiga penanda templat mengembalikan F1 ke 99,58–99,60%, hanya 0,36–0,40 pp di bawah FU yang memakai 22 fitur. Pemisahan per domain induk tidak mengubah F1 pada FL, FU, dan FHT. Penurunan kecil hanya terlihat pada FH dengan Random Forest (−2,02 pp; p = 0,022). Hasil ini mengindikasikan bahwa skor tinggi pada PhiUSIIL sebagian besar berasal dari artefak cara data dikumpulkan, bukan dari pola phishing yang dapat digeneralisasi.
+Repositori acuan pada buku petunjuk mata kuliah melaporkan F1 1,0000 pada dataset PhiUSIIL, dan studi yang memisahkan data per host melaporkan akurasi 0,9962–0,9984. Pemeriksaan kami terhadap 235.795 baris data menunjukkan bahwa ke-134.850 URL sah memiliki bentuk yang sama tanpa kecuali: memakai https, host berawalan `www.`, dan tidak memiliki path. Di kelas phishing, bentuk itu hanya ditemukan pada 1,03% URL. Pola ini pertama kali dicatat dalam satu repositori publik yang memakai satu model dan satu split, lalu kami uji ulang dengan rancangan yang terkendali. Aturan templat tanpa pembelajaran mesin (R0) kami bandingkan dengan empat set fitur, yaitu 50 fitur bawaan (FL), 22 fitur URL bawaan (FU), 10 fitur host yang dihitung ulang tanpa informasi templat (FH), dan FH ditambah tiga penanda templat (FHT). Setiap set dilatih dengan Logistic Regression dan Random Forest, diuji pada *stratified random split* dan pada split berstrata yang memisahkan domain induk (eTLD+1), lalu diulang dengan lima *seed*. Tanpa model apa pun, R0 menghasilkan F1 99,49%. Saat informasi templat ditiadakan, F1 berkurang 24,68–28,19 poin persentase (pp) terhadap FU (*paired t-test*, p < 0,0001). Tiga penanda templat menaikkan F1 kembali ke 99,58–99,60%, atau 0,36–0,40 pp di bawah FU. Pemisahan per domain induk tidak menggeser F1 pada FL, FU, dan FHT. Perubahan yang signifikan hanya terjadi pada FH dengan Random Forest, yaitu −2,02 pp (p = 0,022). Artinya, F1 di atas 99% pada PhiUSIIL dapat dicapai dari bentuk URL sah saja, sehingga angka tersebut tidak menunjukkan kemampuan model mengenali phishing di luar dataset ini.
 
 **Kata kunci:** artefak dataset, deteksi URL phishing, kebocoran data, PhiUSIIL, *shortcut learning*, validasi berbasis domain
 
 ## Abstract
 
-Phishing URL detectors evaluated on the PhiUSIIL dataset usually report near-perfect scores. Our audit found that all 134,850 legitimate URLs in this dataset share one template: the https scheme, a host that begins with `www.`, and no path. The pattern, which only 1.03% of phishing URLs follow, was first reported in a public repository that used one model and one split, and this study tests it under controlled conditions. We compare a template rule without machine learning (R0) with four feature sets: all built-in features (FL), built-in URL features (FU), host features recomputed without the template (FH), and FH plus three template flags (FHT). Each set is evaluated with Logistic Regression and Random Forest under a stratified random split and under a stratified split that separates registered domains (eTLD+1), each over five seeds. The R0 rule alone reaches an F1-score of 99.49%. Without the template, F1 drops by 24.68–28.19 percentage points (pp) relative to FU (paired t-test, p < 0.0001). Adding the three template flags restores F1 to 99.58–99.60%, only 0.36–0.40 pp below FU with 22 features. Registered-domain splitting does not change F1 for FL, FU, and FHT. A small drop appears only for FH with Random Forest (−2.02 pp; p = 0.022). These results indicate that high scores on PhiUSIIL largely reflect an artifact of how the data were collected rather than generalizable phishing patterns.
+The reference repository named in the course handbook reports an F1-score of 1.0000 on the PhiUSIIL dataset, and a study that splits the data by host reports accuracies of 0.9962–0.9984. Our inspection of the 235,795 rows shows that every one of the 134,850 legitimate URLs has the same form: it uses https, its host starts with `www.`, and it has no path. In the phishing class, this form appears in only 1.03% of URLs. The pattern was first noted in a public repository that used one model and one split, and we re-test it with a controlled design. We compare a template rule without machine learning (R0) against four feature sets: 50 built-in features (FL), 22 built-in URL features (FU), 10 host features recomputed without template information (FH), and FH plus three template flags (FHT). Each set is trained with Logistic Regression and Random Forest, tested under a stratified random split and under a stratified split that separates registered domains (eTLD+1), and repeated over five seeds. Without any model, R0 yields an F1-score of 99.49%. When template information is removed, F1 falls by 24.68–28.19 percentage points (pp) relative to FU (paired t-test, p < 0.0001). The three template flags bring F1 back to 99.58–99.60%, which is 0.36–0.40 pp below FU. Registered-domain splitting leaves F1 unchanged for FL, FU, and FHT. The only significant change is for FH with Random Forest, at −2.02 pp (p = 0.022). An F1-score above 99% on PhiUSIIL can therefore be reached from the form of legitimate URLs alone, so the figure does not show that a model can recognize phishing outside this dataset.
 
 **Keywords:** data leakage, dataset artifacts, domain-aware validation, phishing URL detection, PhiUSIIL, shortcut learning
 
@@ -28,70 +28,70 @@ Phishing URL detectors evaluated on the PhiUSIIL dataset usually report near-per
 
 ## 1. Pendahuluan
 
-Daftar hitam (*blacklist*) hanya mengenali alamat yang sudah dilaporkan, sehingga klasifikasi URL berbasis pembelajaran mesin banyak dipakai sebagai pelengkap. Ma dkk. (2009) menunjukkan bahwa URL berbahaya dapat dikenali dari fitur leksikal dan fitur host tanpa membuka halamannya. Sahingoz dkk. (2019) juga membangun deteksi phishing yang hanya memakai URL. Dengan cara ini, prediksi dapat dibuat sebelum pengguna mengklik tautan.
+Daftar hitam (*blacklist*) baru dapat memblokir sebuah alamat setelah alamat itu dilaporkan. Celah ini mendorong pemakaian pembelajaran mesin untuk menilai URL secara langsung. Ma dkk. (2009) mengenali URL berbahaya dari ciri leksikal dan ciri host tanpa membuka halamannya, dan Sahingoz dkk. (2019) membangun pendeteksi phishing yang hanya membaca URL. Pendekatan seperti ini memberi keputusan sebelum tautan dibuka oleh pengguna.
 
-PhiUSIIL (Prasad & Chandra, 2024a; Prasad, 2023) adalah salah satu dataset terbesar untuk tugas ini. Dokumentasinya menyebut 134.850 URL sah dan 100.945 URL phishing, dengan fitur yang diekstraksi dari URL dan kode sumber halaman (Prasad & Chandra, 2024b). Skor pada dataset ini sangat tinggi. Repositori acuan dari buku petunjuk mata kuliah melaporkan F1 1,0000 untuk Random Forest dengan *stratified random split* (pradhyumnaag30, 2025). Ahamed dkk. (2026) memakai split per host 70/15/15 dan tetap memperoleh akurasi uji 0,9962–0,9984 untuk empat model.
+PhiUSIIL (Prasad & Chandra, 2024a; Prasad, 2023) berisi 235.795 URL, terdiri atas 134.850 URL sah dan 100.945 URL phishing. Fiturnya diambil dari teks URL dan dari kode sumber halaman (Prasad & Chandra, 2024b). Repositori acuan pada buku petunjuk mata kuliah mencatat F1 1,0000 untuk Random Forest pada *stratified random split* (pradhyumnaag30, 2025). Ahamed dkk. (2026) membagi data per host dengan rasio 70/15/15 dan tetap mendapat akurasi uji 0,9962–0,9984 pada empat model.
 
-Skor setinggi itu perlu diperiksa, karena Arp dkk. (2022) mencatat dua jebakan yang relevan, yaitu *sampling bias* ketika data tidak mewakili distribusi masalah yang sebenarnya, dan *spurious correlation* ketika artefak yang tidak terkait masalah keamanan menjadi jalan pintas untuk memisahkan kelas. Geirhos dkk. (2020) menyebut jalan pintas seperti ini *shortcut*, yaitu aturan keputusan yang bekerja pada *benchmark* tetapi gagal pada kondisi uji yang lebih sulit. Masalah yang berdekatan adalah kebocoran data, saat model memperoleh informasi tentang target yang seharusnya tidak tersedia secara sah (Kaufman dkk., 2011), dan taksonomi Kapoor dan Narayanan (2023) memasukkan fitur yang menjadi proksi hasil (L2) serta ketidakbebasan antara sampel latih dan uji (L3.2) ke dalamnya. Untuk PhiUSIIL sendiri, Ahamed dkk. (2026) mengakui bahwa pemisahan per host tidak menjamin pemisahan per domain induk, karena 1.387 domain induk muncul di data latih maupun data uji mereka. Haider (2026), dalam repositori yang masih berstatus *work in progress*, melaporkan bahwa semua URL sah di PhiUSIIL berbentuk `https://www.domain.tld` tanpa path, serta mencatat akurasi 0,9958 untuk aturan regex dan 0,8647 untuk model netral-templat. Angka itu berasal dari satu split per host tanpa pengulangan dan tanpa uji statistik. Dua studi lain, Mia dkk. (2024) dan Yi dkk. (2026), menguji perpindahan antardataset, tetapi tidak memakai PhiUSIIL.
+Angka-angka tersebut perlu diuji karena Arp dkk. (2022) mencatat dua kesalahan yang sering muncul dalam pembelajaran mesin untuk keamanan. Kesalahan pertama adalah *sampling bias*, yaitu data yang tidak mewakili kondisi masalah yang sesungguhnya. Kesalahan kedua adalah *spurious correlation*, yaitu ciri yang tidak berhubungan dengan masalah keamanan tetapi dapat memisahkan kelas. Geirhos dkk. (2020) memakai istilah *shortcut* untuk aturan keputusan yang berhasil pada *benchmark* namun gagal pada data uji yang lebih menantang. Persoalan yang bersinggungan adalah kebocoran data, yakni saat model menerima informasi tentang target yang tidak semestinya tersedia (Kaufman dkk., 2011). Kapoor dan Narayanan (2023) memasukkan dua bentuknya ke dalam taksonomi mereka, yaitu fitur yang berperan sebagai proksi label (L2) dan sampel latih yang tidak terpisah dari sampel uji (L3.2). Pada PhiUSIIL, Ahamed dkk. (2026) menyatakan bahwa pembagian per host belum memisahkan domain induk, karena 1.387 domain induk terdapat di data latih sekaligus di data uji mereka. Haider (2026), melalui repositori berstatus *work in progress*, mencatat bahwa semua URL sah di PhiUSIIL berbentuk `https://www.domain.tld` tanpa path. Repositori tersebut melaporkan akurasi 0,9958 untuk aturan regex dan 0,8647 untuk model netral-templat, keduanya dari satu split per host, tanpa pengulangan, dan tanpa uji statistik. Mia dkk. (2024) dan Yi dkk. (2026) menguji perpindahan antardataset, tetapi keduanya tidak memakai PhiUSIIL.
 
-Penelitian ini merupakan replikasi kritis atas temuan templat tersebut dan menjawab dua pertanyaan, yaitu seberapa besar kinerja deteksi pada PhiUSIIL bergantung pada fitur yang mengikuti templat URL sah (RQ1), dan apakah pemisahan data per domain induk (eTLD+1) mengubah estimasi kinerja dibandingkan *stratified random split* (RQ2). Kami menduga kinerja turun jelas ketika model hanya memakai fitur host tanpa templat (H1), dan split per domain induk menurunkan kinerja, terutama pada fitur host tersebut (H2). Kontribusi penelitian ini adalah:
+Kami melakukan replikasi kritis atas temuan templat tersebut dengan dua pertanyaan penelitian. RQ1: berapa besar kinerja deteksi pada PhiUSIIL bergantung pada fitur yang mengikuti templat URL sah? RQ2: berapa besar estimasi kinerja bergeser bila data latih dan data uji dipisahkan per domain induk (eTLD+1), bukan dengan *stratified random split*? Hipotesis kami adalah H1: F1 turun bila model hanya diberi fitur host tanpa templat, dan H2: split per domain induk menurunkan F1, dengan penurunan terbesar pada fitur host. Dibandingkan studi sebelumnya, penelitian ini menambahkan empat hal:
 
-1. pengujian dua model pada lima *seed* dengan uji statistik berpasangan, bukan satu model pada satu split;
-2. ablasi FHT yang menambahkan tiga penanda templat ke fitur host, untuk memisahkan efek templat dari efek jumlah fitur;
-3. split berstrata berbasis domain induk (eTLD+1), yang lebih ketat daripada pemisahan per host pada studi sebelumnya;
-4. analisis komposisi data uji pada split berbasis grup, yang menunjukkan pengaruh kelompok domain *hosting* besar terhadap estimasi kinerja.
+1. dua model yang masing-masing diulang dengan lima *seed* dan diuji secara statistik berpasangan, menggantikan satu model pada satu split;
+2. ablasi FHT, yaitu fitur host ditambah tiga penanda templat, untuk memisahkan pengaruh templat dari pengaruh jumlah fitur;
+3. split berstrata per domain induk (eTLD+1), yang memisahkan data lebih ketat daripada split per host;
+4. analisis komposisi data uji pada split berbasis grup, untuk mengukur pengaruh domain *hosting* besar terhadap estimasi kinerja.
 
 ## 2. Metode
 
-Gambar 1 merangkum alur eksperimen. Semua angka pada bagian Hasil berasal dari berkas di folder `results/` pada repositori penelitian.
+Alur eksperimen diringkas pada Gambar 1. Setiap angka di bagian Hasil diambil dari berkas dalam folder `results/` di repositori penelitian.
 
 ![Gambar 1. Alur eksperimen.](../figures/fig1_alur_eksperimen.png)
 
-**Gambar 1.** Alur eksperimen, dari audit data sampai uji statistik.
+**Gambar 1.** Tahapan eksperimen, diawali audit data dan diakhiri uji statistik.
 
 ### 2.1 Dataset dan prapemrosesan
 
-Sumber data adalah dataset Kaggle versi 1 (KagglePro, 2024) dengan lisensi CC BY-SA 4.0. Dataset aslinya diterbitkan di Mendeley Data dengan lisensi CC BY 4.0 (Prasad, 2023). Berkas yang kami pakai berukuran 56.854.345 byte, sama dengan berkas di Kaggle, dan hash SHA-256-nya sama dengan berkas `Dataset.csv` pada repositori acuan. Audit menemukan 235.795 baris, 56 kolom, tanpa nilai kosong, dan tanpa baris yang duplikat penuh. Ringkasan audit ada di Lampiran A.
+Data diambil dari Kaggle versi 1 (KagglePro, 2024) yang berlisensi CC BY-SA 4.0. Versi asli dataset ini terbit di Mendeley Data dengan lisensi CC BY 4.0 (Prasad, 2023). Ukuran berkas kami 56.854.345 byte, sesuai dengan berkas di Kaggle, dan nilai hash SHA-256-nya identik dengan `Dataset.csv` milik repositori acuan. Audit mencatat 235.795 baris dan 56 kolom, tanpa nilai kosong dan tanpa baris yang terduplikasi utuh. Hasil audit dirangkum di Lampiran A.
 
-Ada 425 URL yang masing-masing muncul dua kali. Semuanya berlabel phishing tanpa konflik label, dan duplikatnya dihapus sebelum data dibagi, sehingga tersisa 235.370 URL. Label dibalik sehingga phishing menjadi kelas positif. Kolom `FILENAME`, `URL`, `Domain`, `TLD`, dan `Title` tidak dipakai sebagai fitur; `FILENAME` bahkan membocorkan label, karena 36.286 nama berawalan `mw` seluruhnya phishing. Dua kolom di antaranya, `URL` dan `Domain`, hanya dipakai untuk menghitung FH, penanda templat, dan grup split. Standardisasi untuk Logistic Regression berada di dalam `Pipeline`, sehingga hanya dipelajari dari data latih. Tidak ada penyetelan hiperparameter, jadi tidak ada set validasi.
+Sebanyak 425 URL tercatat dua kali. Seluruhnya berlabel phishing dan tidak ada yang labelnya bertentangan. Salinan kedua kami buang sebelum data dibagi, sehingga jumlah URL menjadi 235.370. Nilai label kami tukar agar phishing dihitung sebagai kelas positif. Kolom `FILENAME`, `URL`, `Domain`, `TLD`, dan `Title` tidak masuk ke dalam fitur. Kolom `FILENAME` bahkan menyingkap label: 36.286 nama berkas berawalan `mw`, dan semuanya phishing. Kolom `URL` dan `Domain` hanya dipakai untuk menghitung FH, penanda templat, dan grup split. Standardisasi untuk Logistic Regression ditempatkan di dalam `Pipeline` agar parameternya hanya dipelajari dari data latih. Hiperparameter tidak disetel, sehingga set validasi tidak dibuat.
 
 ### 2.2 Set fitur
 
-**Tabel 1.** Set fitur
+**Tabel 1.** Daftar set fitur yang dibandingkan
 
 | Kode | Isi | Jumlah fitur |
 |---|---|---|
-| R0 | Aturan tanpa pelatihan: URL diprediksi sah bila cocok dengan `^https://www\.[^/?#]+/?$` dan phishing bila tidak cocok | 0 |
-| FL | Semua fitur numerik bawaan (fitur URL dan fitur isi halaman) | 50 |
-| FU | Fitur URL bawaan dataset (panjang, jumlah dan rasio karakter, obfuskasi, IP, https, serta `TLDLegitimateProb`, `URLCharProb`, `URLSimilarityIndex`); daftar lengkap di README repositori | 22 |
+| R0 | Aturan tanpa pelatihan: URL dianggap sah bila cocok dengan `^https://www\.[^/?#]+/?$`, selain itu dianggap phishing | 0 |
+| FL | Seluruh fitur numerik bawaan, baik dari URL maupun dari isi halaman | 50 |
+| FU | Fitur URL bawaan dataset (panjang, jumlah dan rasio karakter, obfuskasi, IP, https, serta `TLDLegitimateProb`, `URLCharProb`, `URLSimilarityIndex`); daftar lengkap ada di README repositori | 22 |
 | FH | Fitur host yang dihitung ulang dari hostname setelah `www.` dan port dibuang: panjang, jumlah label, angka, rasio angka, tanda hubung, huruf, label terpanjang, panjang suffix publik, penanda IP, entropi Shannon | 10 |
 | FHT | FH ditambah tiga penanda templat dari URL: `is_https`, `starts_www`, `no_path_query` | 13 |
 
-FU sengaja tetap memuat `URLSimilarityIndex`, `TLDLegitimateProb`, dan `URLCharProb`, karena ketiganya tidak memerlukan isi halaman. Pertanyaan kami adalah seberapa jauh fitur bawaan seperti ini membawa templat, sehingga FH dan FHT dipakai sebagai kontrol. FH tidak dapat melihat skema, `www.`, path, maupun query, sedangkan FHT hanya mengembalikan informasi itu. Kalau FHT mendekati FU sementara FH jauh di bawahnya, penurunan FH tidak disebabkan oleh jumlah fitur yang lebih sedikit.
+`URLSimilarityIndex`, `TLDLegitimateProb`, dan `URLCharProb` sengaja dipertahankan di FU karena ketiganya dapat dihitung tanpa isi halaman. Yang ingin kami ukur adalah seberapa jauh fitur bawaan semacam ini menyimpan informasi templat, dan untuk itu FH serta FHT berperan sebagai kontrol. FH tidak menerima informasi skema, `www.`, path, maupun query. FHT menerima kembali informasi tersebut dan tidak ada yang lain. Bila FHT setara dengan FU sedangkan FH berada di bawah keduanya, maka penurunan pada FH tidak berasal dari jumlah fitur yang lebih sedikit.
 
 ### 2.3 Strategi split
 
-Ketiga strategi memakai rasio 70/30 dan lima *seed*: 7, 21, 42, 123, dan 2026. **S1** adalah *stratified random split*, sama dengan protokol repositori acuan. **S2** memakai `StratifiedGroupKFold` dengan 10 fold dan grup berupa domain induk; tiga fold dipilih acak per *seed* sebagai data uji. Pemilihan acak diperlukan karena algoritma ini selalu menaruh grup terbesar di fold-fold awal. **S2g**, rancangan awal S2, memakai `GroupShuffleSplit` dengan grup yang sama tanpa menjaga proporsi kelas, sehingga kami pakai sebagai analisis sensitivitas.
+Ketiga strategi membagi data 70/30 dan memakai lima *seed*, yaitu 7, 21, 42, 123, dan 2026. **S1** adalah *stratified random split* yang mengikuti protokol repositori acuan. **S2** memakai `StratifiedGroupKFold` dengan 10 fold dan domain induk sebagai grup, lalu tiga fold diambil secara acak pada setiap *seed* sebagai data uji. Pengambilan acak ini diperlukan karena algoritma tersebut selalu meletakkan grup terbesar di fold paling awal. **S2g** adalah rancangan S2 versi pertama yang memakai `GroupShuffleSplit` dengan grup yang sama tetapi tanpa menjaga proporsi kelas. S2g kami gunakan sebagai analisis sensitivitas.
 
-Domain induk dihitung dengan `tldextract` 5.4.0 secara luring, memakai salinan *Public Suffix List* bawaannya dan hanya bagian ICANN. Dengan pilihan ini, `a.web.app` dan `b.web.app` masuk grup `web.app`. Bila bagian *private* dipakai, setiap subdomain `web.app` menjadi grup sendiri dan split akan kembali mendekati pemisahan per hostname, padahal hampir setiap hostname hanya muncul sekali (220.086 hostname dari 235.795 URL). Pada S1, 3.491–3.548 domain induk muncul di data latih dan uji sekaligus; pada S2 dan S2g jumlahnya 0.
+Domain induk dihitung dengan `tldextract` 5.4.0 tanpa koneksi internet, memakai salinan *Public Suffix List* yang disertakan pustaka tersebut dan hanya bagian ICANN. Dengan cara ini, `a.web.app` dan `b.web.app` tergolong grup `web.app`. Jika bagian *private* ikut dipakai, setiap subdomain `web.app` membentuk grup sendiri, dan split menjadi setara dengan pemisahan per hostname. Padahal jumlah hostname unik adalah 220.086 untuk 235.795 URL (93,34%). Pada S1, 3.491–3.548 domain induk terbagi ke kedua sisi; pada S2 dan S2g tidak ada satu pun.
 
 ### 2.4 Model, metrik, dan uji statistik
 
-Logistic Regression memakai `StandardScaler` dan `LogisticRegression(max_iter=1000)`. Random Forest (Breiman, 2001) memakai 100 pohon. Hiperparameter lain memakai nilai bawaan scikit-learn, dengan `random_state` sama dengan *seed*. Ada 120 run (4 set fitur × 3 split × 2 model × 5 *seed*), dan R0 dievaluasi pada data uji yang sama.
+Logistic Regression dijalankan dengan `max_iter=1000` setelah data distandardisasi menggunakan `StandardScaler`. Untuk Random Forest (Breiman, 2001), jumlah pohon keputusan ditetapkan 100. Hiperparameter selebihnya mengikuti nilai bawaan scikit-learn, dan `random_state` disamakan dengan *seed*. Total ada 120 run (4 set fitur × 3 split × 2 model × 5 *seed*), sedangkan R0 diterapkan pada data uji yang sama.
 
-Kami melaporkan precision, recall, F1, ROC-AUC, PR-AUC, jumlah *false negative* (FN, phishing yang lolos), *false positive* (FP), dan waktu. Setiap efek dihitung per *seed* sebagai selisih F1 dalam poin persentase (pp), lalu diuji dengan *paired t-test* dua sisi dan IK 95%. Uji Wilcoxon *signed-rank* dipakai sebagai pembanding; dengan n = 5, nilai p terkecilnya adalah 0,0625. Selisih ROC-AUC juga diuji karena tidak bergantung pada proporsi kelas.
+Metrik yang dicatat adalah precision, recall, F1, ROC-AUC, PR-AUC, jumlah phishing yang tidak terdeteksi (*false negative*, FN), URL sah yang salah dituduh (*false positive*, FP), dan waktu komputasi. Untuk setiap *seed*, kami menghitung selisih F1 antara dua kondisi dalam poin persentase (pp). Signifikansi rata-rata selisih itu dihitung memakai *paired t-test* dua sisi, disertai interval kepercayaan (IK) 95%. Sebagai pembanding, kami juga memakai uji Wilcoxon *signed-rank*, meskipun dengan lima pasangan data nilai p-nya tidak dapat lebih kecil dari 0,0625. Selisih ROC-AUC turut diuji karena metrik ini tidak dipengaruhi proporsi kelas.
 
 ### 2.5 Lingkungan dan reproduksi baseline
 
-Eksperimen berjalan di Windows 11 dengan Python 3.14.0, pandas 3.1.1, NumPy 2.5.5, scikit-learn 1.9.1 (Pedregosa dkk., 2011), SciPy 1.18.1, tldextract 5.4.0, dan matplotlib 3.11.2. Protokol baseline mengikuti repositori pradhyumnaag30 (2025), commit `4b4d6ae`. Repositori itu tidak berlisensi, sehingga notebook mereka hanya dijalankan apa adanya di luar repositori kami, lalu protokolnya ditulis ulang: label sah sebagai kelas positif, tanpa penghapusan duplikat, dan Random Forest 200 pohon.
+Eksperimen dijalankan di Windows 11 dengan Python 3.14.0, pandas 3.1.1, NumPy 2.5.5, scikit-learn 1.9.1 (Pedregosa dkk., 2011), SciPy 1.18.1, tldextract 5.4.0, dan matplotlib 3.11.2. Protokol baseline diambil dari repositori pradhyumnaag30 (2025) pada commit `4b4d6ae`. Repositori tersebut tidak mencantumkan lisensi, sehingga notebook-nya hanya kami jalankan apa adanya di luar repositori kami. Protokolnya kemudian kami tulis ulang dengan ketentuan yang sama: label sah sebagai kelas positif, duplikat tidak dihapus, dan Random Forest 200 pohon.
 
 ## 3. Hasil
 
 ### 3.1 Templat URL sah
 
-Tabel 2 menunjukkan bahwa seluruh URL sah memakai https, diawali `www.`, tidak memiliki path atau query, dan memiliki `URLSimilarityIndex` = 100. Hanya 1.038 URL phishing (1,03%) yang cocok persis dengan aturan R0. ROC-AUC satu fitur tertinggi dicapai `URLSimilarityIndex` (0,9961), lalu `LineOfCode` (0,9903) dan `NoOfExternalRef` (0,9880).
+Berdasarkan Tabel 2, setiap URL sah memakai https, berawalan `www.`, tidak memiliki path maupun query, dan bernilai `URLSimilarityIndex` = 100. Di kelas phishing, URL yang cocok persis dengan aturan R0 berjumlah 1.038 (1,03%). Jika setiap fitur dipakai sendiri-sendiri, ROC-AUC tertinggi diperoleh `URLSimilarityIndex` (0,9961), diikuti `LineOfCode` (0,9903) dan `NoOfExternalRef` (0,9880).
 
-**Tabel 2.** Ciri templat URL per label (CSV asli)
+**Tabel 2.** Jumlah URL yang memiliki ciri templat, per label (CSV asli)
 
 | Ciri | Sah (n = 134.850) | Phishing (n = 100.945) |
 |---|---|---|
@@ -103,13 +103,13 @@ Tabel 2 menunjukkan bahwa seluruh URL sah memakai https, diawali `www.`, tidak m
 
 ### 3.2 Reproduksi baseline
 
-Dengan protokol repositori acuan dan *seed* 42, kode kami menghasilkan F1 0,999913 (LR) dan 1,000000 (RF), sama dengan README repositori tersebut. Notebook asli yang dijalankan ulang memberi 0,999913 dan 0,999988. Selisih pada RF diduga muncul karena model mereka tidak memakai `random_state`.
+Pada protokol repositori acuan dengan *seed* 42, kode kami menghasilkan F1 0,999913 untuk LR dan 1,000000 untuk RF, sesuai dengan angka di README repositori tersebut. Notebook aslinya, ketika dijalankan kembali, menghasilkan 0,999913 dan 0,999988. Random Forest di notebook itu tidak diberi `random_state`, sehingga hasilnya berubah setiap kali dijalankan. Kami tidak menguji penyebab selisih ini secara terpisah.
 
 ### 3.3 Kinerja per skenario
 
-Tabel 3 dan Gambar 2 merangkum kinerja pada S1 dan S2, dengan 70.611 URL uji pada setiap run. R0 mencapai F1 99,49% (S1) dan 99,51% (S2) tanpa FP. FL dan FU berada di 99,95–100,00%. FH turun menjadi 71,78% (LR) dan 75,31% (RF) pada S1, terutama karena recall hanya 59,25% dan 64,93%. Rata-rata FN pada FH adalah 10.576–12.288 per run, dibandingkan 1–19 pada FL dan FU. FHT mengembalikan F1 menjadi 99,58–99,60%.
+Kinerja pada S1 dan S2 disajikan pada Tabel 3 dan Gambar 2; setiap run memakai 70.611 URL uji. R0 menghasilkan F1 99,49% pada S1 dan 99,51% pada S2, tanpa satu pun FP. F1 untuk FL dan FU terletak antara 99,95% dan 100,00%. Pada S1, F1 untuk FH turun ke 71,78% (LR) dan 75,31% (RF). Penyebab utamanya adalah recall yang tinggal 59,25% dan 64,93%. Rata-rata FN untuk FH mencapai 10.576–12.288 per run, sedangkan FL dan FU hanya 1–19. FHT menaikkan F1 kembali ke 99,58–99,60%.
 
-**Tabel 3.** Kinerja rata-rata ± simpangan baku pada 5 *seed* (F1, recall, dan ROC-AUC dalam %)
+**Tabel 3.** Hasil tiap skenario, rata-rata ± simpangan baku dari lima *seed* (F1, recall, dan ROC-AUC dalam %)
 
 | Split | Fitur | Model | F1 | Recall | ROC-AUC | FN | FP |
 |---|---|---|---|---|---|---|---|
@@ -134,17 +134,17 @@ Tabel 3 dan Gambar 2 merangkum kinerja pada S1 dan S2, dengan 70.611 URL uji pad
 
 ![Gambar 2. F1 dan jumlah FN per skenario.](../figures/fig2_f1_fn_per_skenario.png)
 
-**Gambar 2.** F1 (atas) dan jumlah FN dalam skala log (bawah) per set fitur, untuk S1 (kiri) dan S2 (kanan). Titik adalah rata-rata lima *seed*, garis adalah ±1 simpangan baku, dan FN bernilai 0 digambar pada 0,5.
+**Gambar 2.** F1 (atas) dan jumlah FN berskala log (bawah) untuk setiap set fitur pada S1 (kiri) dan S2 (kanan). Titik menunjukkan rata-rata lima *seed*, garis menunjukkan ±1 simpangan baku, dan FN bernilai 0 diletakkan pada 0,5.
 
-Waktu latih pada S1 adalah 0,15–0,27 detik untuk LR dan 0,79–1,05 detik untuk RF. Inferensi membutuhkan 0,10–1,00 milidetik per 1.000 URL, sementara R0 membutuhkan 0,37 milidetik.
+Pada S1, pelatihan LR memerlukan 0,15–0,27 detik dan pelatihan RF 0,79–1,05 detik. Waktu inferensi per 1.000 URL adalah 0,10–1,00 milidetik untuk model dan 0,37 milidetik untuk R0.
 
 ### 3.4 Efek set fitur dan split
 
-Tabel 4 memuat selisih F1 per *seed*. FH lebih rendah daripada FU sebesar 24,68–28,19 pp, dan FHT lebih tinggi daripada FH sebesar 24,28–27,80 pp (semua p < 0,0001). FHT berada 0,36–0,40 pp di bawah FU. Selisih FU terhadap FL hanya −0,01 sampai −0,04 pp. Pada semua perbandingan antar set fitur, kelima *seed* bertanda sama (Wilcoxon p = 0,0625).
+Selisih F1 per *seed* tercantum pada Tabel 4. F1 untuk FH berada 24,68–28,19 pp di bawah FU, dan F1 untuk FHT berada 24,28–27,80 pp di atas FH (seluruhnya p < 0,0001). Jarak FHT terhadap FU adalah 0,36–0,40 pp, sedangkan jarak FU terhadap FL adalah −0,01 sampai −0,04 pp. Dalam setiap perbandingan antar set fitur, kelima *seed* menunjukkan arah selisih yang sama (Wilcoxon p = 0,0625).
 
-Selisih S2 − S1 pada FL, FU, dan FHT berada di antara −0,02 dan 0,01 pp (p = 0,14–0,83). Pada FH, selisihnya 0,58 pp untuk LR (IK 95% [−1,47; 2,63]; p = 0,48) dan −2,02 pp untuk RF (IK 95% [−3,55; −0,48]; p = 0,022), dengan kelima *seed* RF negatif. Selisih ROC-AUC searah: 0,20 pp untuk LR (p = 0,65) dan −0,96 pp untuk RF (p = 0,023).
+Untuk FL, FU, dan FHT, selisih S2 − S1 terletak antara −0,02 dan 0,01 pp (p = 0,14–0,83). Untuk FH, selisihnya 0,58 pp pada LR (IK 95% [−1,47; 2,63]; p = 0,48) dan −2,02 pp pada RF (IK 95% [−3,55; −0,48]; p = 0,022), dan kelima *seed* RF bernilai negatif. Selisih ROC-AUC memiliki arah yang sama, yaitu 0,20 pp pada LR (p = 0,65) dan −0,96 pp pada RF (p = 0,023).
 
-**Tabel 4.** Selisih F1 per *seed* dalam pp (rata-rata dan IK 95%)
+**Tabel 4.** Rata-rata selisih F1 per *seed* dalam pp, beserta IK 95%
 
 | Efek | Model | S1 | p (S1) | S2 | p (S2) |
 |---|---|---|---|---|---|
@@ -159,52 +159,52 @@ Selisih S2 − S1 pada FL, FU, dan FHT berada di antara −0,02 dan 0,01 pp (p =
 
 ### 3.5 Analisis sensitivitas: S2g dan komposisi data uji
 
-Porsi data uji pada S2g berkisar 26,8–33,5% dan proporsi phishing di data uji 35,77–49,02%, padahal pada S1 dan S2 keduanya selalu 30,0% dan 42,71%. Simpangan baku F1 pada FH di S2g mencapai 8,03 pp (LR) dan 7,08 pp (RF), dibandingkan 1,66 dan 1,30 pp di S2. Selisih S2g − S1 pada FH adalah −1,16 pp (LR; p = 0,76) dan −3,71 pp (RF; p = 0,30). F1 pada FH di S2g berkorelasi r = 0,98 dengan proporsi phishing di data uji (Gambar 3). Ketika hanya satu dari sepuluh domain induk terbesar masuk data uji, seperti pada *seed* 42 dan 2026, F1 pada FH hanya 60,74–65,37%. Sebaliknya, *seed* 123 menempatkan lima domain itu di data uji (17.318 baris), dan F1 mencapai 78,18–78,50%. Pada S2, ketika proporsi kelas sudah sama, F1 pada FH tetap berkorelasi dengan jumlah baris dari sepuluh domain terbesar di data uji (r = 0,97 untuk LR; r = 0,9995 untuk RF; n = 5).
+Pada S2g, porsi data uji bervariasi dari 26,8% sampai 33,5%, dan proporsi phishing di data uji dari 35,77% sampai 49,02%. Pada S1 dan S2, kedua nilai itu tetap 30,0% dan 42,71%. Simpangan baku F1 untuk FH di S2g adalah 8,03 pp (LR) dan 7,08 pp (RF), sedangkan di S2 hanya 1,66 dan 1,30 pp. Selisih S2g − S1 untuk FH adalah −1,16 pp pada LR (p = 0,76) dan −3,71 pp pada RF (p = 0,30). Di S2g, F1 untuk FH berkorelasi r = 0,98 dengan proporsi phishing di data uji (Gambar 3). Pada *seed* 42 dan 2026, data uji hanya memuat satu dari sepuluh domain induk terbesar, dan F1 untuk FH berada di 60,74–65,37%. Pada *seed* 123, lima domain tersebut masuk data uji (17.318 baris), dan F1 naik ke 78,18–78,50%. Di S2, saat proporsi kelas sudah disamakan, F1 untuk FH masih berkorelasi dengan jumlah baris dari sepuluh domain terbesar di data uji (r = 0,97 pada LR; r = 0,9995 pada RF; n = 5).
 
 ![Gambar 3. F1 pada FH terhadap proporsi phishing di data uji.](../figures/fig3_komposisi_uji_s2g.png)
 
-**Gambar 3.** F1 pada FH terhadap proporsi phishing di data uji untuk S2g (penanda penuh) dan S2 (penanda kosong). Setiap titik adalah satu *seed*.
+**Gambar 3.** Hubungan F1 untuk FH dengan proporsi phishing di data uji, pada S2g (penanda penuh) dan S2 (penanda kosong). Satu titik mewakili satu *seed*.
 
 ## 4. Pembahasan
 
 ### 4.1 Templat sebagai jalan pintas
 
-Hasil RQ1 mendukung H1. Aturan satu baris sudah mencapai F1 99,49%, sehingga sebagian besar pemisahan kelas dapat dicapai hanya dari bentuk URL. Ketika skema, `www.`, dan path disembunyikan (FH), F1 turun sekitar 25–28 pp, lalu kembali ke 99,6% begitu tiga penanda itu dikembalikan (FHT). Dengan demikian, penurunan pada FH tidak dapat dijelaskan oleh jumlah fitur yang lebih sedikit. Pola ini sesuai dengan *spurious correlation* menurut Arp dkk. (2022). Menurut taksonomi Kapoor dan Narayanan (2023), fitur seperti `URLSimilarityIndex` yang bernilai 100 pada semua URL sah bekerja sebagai proksi label (L2).
+H1 terbukti. Aturan satu baris sudah mencapai F1 99,49%, yang berarti bentuk URL saja, tanpa model, sudah memberikan F1 setinggi itu. Begitu skema, `www.`, dan path disembunyikan (FH), F1 berkurang 24,68–28,19 pp. F1 kembali ke 99,58–99,60% setelah tiga penanda tersebut ditambahkan lagi (FHT). Karena FHT hanya berbeda tiga fitur dari FH, penurunan pada FH tidak disebabkan oleh berkurangnya jumlah fitur. Pola ini cocok dengan kategori *spurious correlation* dari Arp dkk. (2022). Dalam taksonomi Kapoor dan Narayanan (2023), fitur seperti `URLSimilarityIndex`, yang bernilai 100 pada seluruh URL sah, berfungsi sebagai proksi label (L2).
 
-Asal templat ini belum dapat kami pastikan. Dokumentasi dataset di UCI Machine Learning Repository (Prasad & Chandra, 2024b) tidak menjelaskan cara URL sah dikumpulkan. Dugaan kami, URL sah diambil dari daftar domain populer dan dibentuk menjadi alamat halaman depan, sedangkan URL phishing diambil apa adanya dari laporan phishing. Penjelasan ini sejalan dengan *sampling bias* (Arp dkk., 2022), tetapi penelitian ini tidak mengujinya.
+Cara templat ini terbentuk tidak dapat kami pastikan. Dokumentasi dataset di UCI Machine Learning Repository (Prasad & Chandra, 2024b) tidak menerangkan bagaimana URL sah dikumpulkan. Dugaan kami adalah URL sah diambil dari daftar domain populer lalu diubah menjadi alamat halaman depan, sedangkan URL phishing diambil langsung dari laporan phishing. Dugaan ini sejalan dengan konsep *sampling bias* (Arp dkk., 2022) dan tidak diuji dalam penelitian ini.
 
 ### 4.2 Perbandingan dengan studi sebelumnya
 
-Temuan templat, aturan regex, dan model netral-templat sudah dilaporkan lebih dulu oleh Haider (2026), dengan akurasi 0,9958 dan 0,8647 dari satu split per host. Hasil kami searah dan menambah pengulangan pada dua model dan lima *seed* dengan IK 95%, ablasi FHT, serta split per domain induk. Akurasi 0,9962–0,9984 pada Ahamed dkk. (2026) bisa jadi juga dipengaruhi templat, karena split per host tidak mengubah bentuk URL. Kami tidak menguji model mereka secara langsung, sehingga dugaan ini masih perlu diperiksa dengan mengulang protokol mereka tanpa informasi templat. Mia dkk. (2024) menemukan akurasi turun ke 51% ketika model diuji pada dataset lain. Temuan kami memberi satu penjelasan yang mungkin untuk gejala seperti itu: pola yang dipelajari bisa melekat pada cara satu dataset disusun.
+Haider (2026) sudah lebih dulu melaporkan templat ini, aturan regex, dan model netral-templat, dengan akurasi 0,9958 dan 0,8647 dari satu split per host. Hasil kami memiliki arah yang sama. Kami menambahkan pengulangan dengan dua model dan lima *seed* beserta IK 95%, ablasi FHT, dan split per domain induk. Split per host pada Ahamed dkk. (2026) tidak mengubah bentuk URL, sehingga templat tetap terdapat di data uji mereka. Pengaruh templat terhadap akurasi 0,9962–0,9984 mereka belum kami ukur, karena model mereka tidak kami jalankan ulang. Pengukuran itu memerlukan pengulangan protokol mereka dengan URL yang informasi templatnya dihapus. Mia dkk. (2024) mencatat akurasi turun ke 51% saat model diuji pada dataset lain. Hasil kami menunjukkan satu mekanisme yang dapat menghasilkan penurunan seperti itu, yaitu model mempelajari cara satu dataset disusun. Mekanisme ini belum kami uji lintas dataset.
 
 ### 4.3 Validasi per domain induk
 
-Hasil RQ2 hanya mendukung H2 sebagian. Pada FL, FU, dan FHT, split per domain induk tidak mengubah F1, karena templat tetap tersedia di data uji apa pun cara datanya dibagi. Penurunan 2,02 pp hanya muncul pada FH dengan Random Forest, ketika model harus bergantung pada ciri host. Salah satu penjelasannya adalah hilangnya domain induk yang sama di kedua sisi split. Logistic Regression tidak menunjukkan penurunan, barangkali karena model linear dengan 10 fitur host tidak cukup lentur untuk menghafal ciri grup domain, meskipun dugaan ini belum kami uji.
+H2 hanya terbukti pada FH dengan Random Forest. Pada FL, FU, dan FHT, split per domain induk tidak mengubah F1, karena templat tetap ada di data uji bagaimanapun data dibagi. Penurunan 2,02 pp terjadi saat Random Forest hanya dapat memakai ciri host. Penjelasan yang kami ajukan adalah hilangnya domain induk yang sama dari kedua sisi split. Logistic Regression tidak turun. Penjelasan yang belum kami uji adalah bahwa model linear dengan 10 fitur host tidak dapat menghafal ciri grup domain seperti yang dilakukan Random Forest.
 
-Split S2g memperlihatkan bahwa pembagian berbasis grup tanpa stratifikasi dapat menghasilkan estimasi yang sangat bervariasi. Sepuluh domain induk terbesar, seperti `web.app`, `firebaseapp.com`, dan `repl.co`, seluruhnya berisi phishing dan masing-masing memuat ratusan sampai ribuan URL. Penempatan beberapa grup itu menentukan komposisi data uji dan sebagian besar nilai F1 pada FH. Korelasi yang tetap tinggi pada S2 memberi petunjuk bahwa jenis grup yang masuk data uji ikut berpengaruh, bukan hanya proporsi kelasnya. Karena hanya berdasarkan lima *seed*, koefisien korelasi ini kurang stabil. Penelitian yang memakai split per domain pada PhiUSIIL sebaiknya memakai stratifikasi dan melaporkan komposisi data uji per *seed*.
+S2g menunjukkan bahwa split berbasis grup tanpa stratifikasi menghasilkan simpangan baku F1 sebesar 7,08–8,03 pp pada FH, atau 4,8–5,4 kali lipat simpangan baku pada S2. Sepuluh domain induk terbesar, antara lain `web.app`, `firebaseapp.com`, dan `repl.co`, seluruhnya berisi phishing. Ukurannya 900–5.754 URL per domain, dengan total 25.198 baris atau 24,96% dari 100.945 URL phishing pada CSV asli. Letak grup-grup tersebut menentukan komposisi data uji, dan F1 pada FH berkorelasi r = 0,98 dengan proporsi phishing yang dihasilkannya. Pada S2, korelasi dengan jumlah baris dari sepuluh domain terbesar tetap r = 0,97–0,9995. Artinya, jenis grup yang masuk data uji ikut menentukan F1, terlepas dari proporsi kelasnya. Nilai r ini dihitung dari lima titik data saja, sehingga belum dapat dijadikan estimasi yang tetap. Penelitian berikutnya yang membagi PhiUSIIL per domain perlu memakai stratifikasi dan mencantumkan komposisi data uji pada setiap *seed*.
 
 ### 4.4 Implikasi dan keterbatasan
 
-Skor F1 di atas 99% pada PhiUSIIL tidak cukup untuk menilai kemampuan model pada URL baru. Dalam penggunaan nyata, URL sah juga memiliki path, query, dan subdomain lain di luar `www`, sehingga model yang bergantung pada templat berisiko menandai URL seperti itu sebagai phishing. Tanpa templat, fitur host saja memberi recall 59–65%, artinya sekitar 35–41% URL phishing lolos.
+F1 di atas 99% pada PhiUSIIL belum menggambarkan kemampuan model pada URL baru. Di luar dataset ini, URL sah juga memiliki path, query, dan subdomain selain `www`. Model yang bergantung pada templat akan menganggap URL semacam itu sebagai phishing. Tanpa templat, fitur host saja menghasilkan recall 59,25–64,93%, artinya 35,07–40,75% URL phishing tidak terdeteksi.
 
-Penelitian ini memiliki beberapa keterbatasan. Ringkasan ancaman validitas ada di Lampiran B.
+Temuan ini dibatasi oleh hal-hal berikut. Ringkasan ancaman validitas dapat dilihat di Lampiran B.
 
-1. Hanya satu dataset yang diuji, tanpa validasi temporal, sehingga generalisasi ke data lain belum diketahui.
-2. Model memakai hiperparameter bawaan; penyetelan dapat mengubah besar efek.
-3. Hasil FH bergantung pada daftar fitur host yang kami pilih.
-4. Dengan lima *seed*, daya uji Wilcoxon dan stabilitas korelasi terbatas. Pembagian S1 dan S2 juga berbeda meskipun *seed* sama, sehingga uji berpasangan bersifat pendekatan.
-5. Waktu inferensi tidak mencakup ekstraksi fitur.
-6. Domain induk dihitung dari salinan *Public Suffix List* bawaan `tldextract` 5.4.0, bukan versi terbaru.
+1. Semua percobaan hanya memakai PhiUSIIL dan data tidak dibagi menurut waktu, sehingga belum diketahui apakah hasilnya berlaku pada dataset lain.
+2. Hiperparameter tidak disetel, padahal model yang disetel dapat menunjukkan selisih yang berbeda.
+3. Hasil FH ditentukan oleh daftar fitur host yang kami susun sendiri.
+4. Lima *seed* membatasi daya uji Wilcoxon dan ketepatan nilai korelasi. Selain itu, *seed* yang sama tidak menghasilkan pembagian data yang sama pada S1 dan S2, sehingga pasangan dalam uji berpasangan tidak sepenuhnya setara.
+5. Waktu inferensi yang dilaporkan tidak termasuk waktu ekstraksi fitur.
+6. Domain induk dihitung dengan salinan *Public Suffix List* yang disertakan `tldextract` 5.4.0, bukan versi terbaru.
 
 ## 5. Kesimpulan
 
-Untuk RQ1, kinerja deteksi pada PhiUSIIL sangat bergantung pada templat URL sah. Aturan templat tanpa pembelajaran mesin mencapai F1 99,49%. Menyembunyikan templat menurunkan F1 sebesar 24,68–28,19 pp, dan mengembalikan tiga penanda templat memulihkannya hingga 0,36–0,40 pp di bawah fitur URL bawaan. Untuk RQ2, split per domain induk tidak mengubah F1 selama templat tersedia. Penurunan 2,02 pp hanya terlihat pada fitur host dengan Random Forest. Split berbasis grup tanpa stratifikasi membuat estimasi sangat bergantung pada penempatan domain *hosting* besar.
+Jawaban RQ1: kinerja deteksi pada PhiUSIIL ditentukan oleh templat URL sah. Aturan templat tanpa pembelajaran mesin memperoleh F1 99,49%. Bila templat disembunyikan, F1 turun 24,68–28,19 pp. Bila tiga penanda templat dikembalikan, F1 menjadi 99,58–99,60%, yaitu 0,36–0,40 pp di bawah fitur URL bawaan. Jawaban RQ2: split per domain induk tidak mengubah F1 selama templat masih tersedia. Penurunan sebesar 2,02 pp hanya terjadi pada fitur host dengan Random Forest. Pada split berbasis grup tanpa stratifikasi, simpangan baku F1 mencapai 7,08–8,03 pp dan nilainya mengikuti letak domain *hosting* besar.
 
-Kami menyarankan tiga langkah terukur. Pertama, laporkan kinerja R0 sebagai baseline setiap kali PhiUSIIL dipakai. Kedua, uji ulang protokol Ahamed dkk. (2026) dengan URL yang dinormalisasi tanpa skema, `www.`, dan path. Ketiga, uji model yang dilatih pada PhiUSIIL terhadap URL sah yang memiliki path dan subdomain, serta pada dataset lain dengan split per domain induk berstrata dan validasi temporal.
+Ada tiga langkah lanjutan yang kami sarankan. Pertama, setiap penelitian yang memakai PhiUSIIL melaporkan kinerja R0 sebagai baseline. Kedua, protokol Ahamed dkk. (2026) diuji ulang dengan URL yang dinormalisasi tanpa skema, `www.`, dan path. Ketiga, model yang dilatih pada PhiUSIIL diuji pada URL sah yang memiliki path dan subdomain, serta pada dataset lain dengan split per domain induk berstrata dan validasi temporal.
 
 ## Pernyataan Ketersediaan Data dan Kode
 
-Kode, notebook, hasil per run, laporan split, uji statistik, matriks literatur, dan gambar tersedia di https://github.com/HammamFais/ttki-p1-phishing-shortcut (tag `v1.0-final`) dengan lisensi MIT. Nama set fitur di paper (FL, FU, FH, FHT) sama dengan F1, F2, F3, F4 di kode dan CSV. Dataset tidak disertakan, tetapi dapat diunduh dari Kaggle (KagglePro, 2024), dan berkas `data/README.md` mencatat ukuran, hash SHA-256, dan lisensinya.
+Kode, notebook, hasil setiap run, laporan split, uji statistik, matriks literatur, dan gambar dapat diakses di https://github.com/HammamFais/ttki-p1-phishing-shortcut (tag `v1.0-final`) dengan lisensi MIT. Set fitur FL, FU, FH, dan FHT pada paper ini bernama F1, F2, F3, dan F4 di kode dan berkas CSV. Dataset tidak ikut diunggah, tetapi tersedia di Kaggle (KagglePro, 2024). Ukuran berkas, hash SHA-256, dan lisensinya dicatat di `data/README.md`.
 
 ## Daftar Pustaka
 
@@ -265,11 +265,11 @@ Yi, L., Omotosho, A., & Balogun, H. (2026). Phishing URL detection and interpret
 
 | Jenis | Ancaman | Penanganan dan sisa risiko |
 |---|---|---|
-| Internal | Duplikat URL bocor ke data latih dan uji | 425 duplikat dihapus sebelum split |
-| Internal | Standardisasi memakai informasi data uji | Scaler berada di dalam `Pipeline` dan hanya dilatih pada data latih |
-| Internal | Pasangan per *seed* antara S1 dan S2 tidak identik | Pembagian berbeda meskipun *seed* sama, sehingga uji berpasangan bersifat pendekatan |
-| Konstruk | FH mungkin masih membawa jejak templat, atau justru membuang informasi host yang sah | Daftar fitur FH eksplisit; FHT dipakai sebagai kontrol |
-| Konstruk | Waktu inferensi tidak termasuk ekstraksi fitur | Dilaporkan terpisah; perbandingan waktu antar set fitur tidak lengkap |
-| Kesimpulan | n = 5 *seed* membatasi daya uji Wilcoxon dan stabilitas korelasi | IK 95% dan uji t dilaporkan; nilai p Wilcoxon minimum disebut |
-| Eksternal | Satu dataset, satu waktu pengumpulan | Generalisasi ke dataset lain dan validasi temporal belum diuji |
-| Eksternal | Asal templat tidak dapat diverifikasi dari dokumentasi publik | Ditulis sebagai dugaan |
+| Internal | URL duplikat masuk ke data latih dan data uji | Ke-425 duplikat dibuang sebelum data dibagi |
+| Internal | Standardisasi memakai informasi dari data uji | Scaler diletakkan di dalam `Pipeline` sehingga hanya dilatih pada data latih |
+| Internal | Pasangan per *seed* antara S1 dan S2 tidak identik | *Seed* yang sama menghasilkan pembagian berbeda pada S1 dan S2; uji berpasangan diperlakukan sebagai pendekatan |
+| Konstruk | FH masih menyimpan jejak templat, atau justru kehilangan informasi host yang sah | Daftar fitur FH ditulis lengkap; FHT dipakai sebagai kontrol |
+| Konstruk | Waktu inferensi tidak mencakup ekstraksi fitur | Dilaporkan terpisah; perbandingan waktu antar set fitur tidak lengkap |
+| Kesimpulan | n = 5 *seed* membatasi daya uji Wilcoxon dan ketepatan korelasi | IK 95% dan uji t dilaporkan; nilai p Wilcoxon minimum disebutkan |
+| Eksternal | Satu dataset dengan satu periode pengumpulan | Keberlakuan pada dataset lain dan validasi temporal belum diuji |
+| Eksternal | Asal templat tidak tercantum dalam dokumentasi publik | Ditulis sebagai dugaan |
